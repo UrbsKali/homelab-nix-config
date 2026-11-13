@@ -10,7 +10,7 @@
     dates = "04:15";
     randomizedDelaySec = "45min";
     persistent = true;
-    allowReboot = true;
+    allowReboot = lib.mkDefault true;
     rebootWindow = {
       lower = "04:00";
       upper = "06:00";

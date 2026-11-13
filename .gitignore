@@ -1,7 +1,6 @@
 # Nix build results
 result
 result-*
-flake.lock
 
 # Direnv
 .direnv/

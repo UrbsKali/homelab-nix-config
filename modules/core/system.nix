@@ -20,7 +20,8 @@
     "emergency.target"
   ];
 
-  system.stateVersion = "24.11";
+  # Existing hosts retain 24.11; new hosts must preserve their installation value.
+  system.stateVersion = lib.mkDefault "24.11";
 
   services.smartd = {
     enable = true;

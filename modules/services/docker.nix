@@ -1,11 +1,11 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
   virtualisation.docker = {
     enable = true;
     package = pkgs.docker_29;
-    autoPrune.enable = true; # Auto-remove unused containers/images
+    autoPrune.enable = lib.mkDefault true; # Auto-remove unused containers/images
     daemon.settings = {
-      data-root = "/home/dvb/docker";
+      data-root = lib.mkDefault "/home/dvb/docker";
       "log-driver" = "json-file";
       "log-opts" = {
         "max-size" = "10m";

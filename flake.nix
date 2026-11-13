@@ -10,6 +10,14 @@
 
   outputs = { self, nixpkgs, sops-nix, ... }@inputs: {
     nixosConfigurations = {
+      challenger = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/challenger
+          sops-nix.nixosModules.sops
+        ];
+      };
       maxo = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
