@@ -51,6 +51,26 @@ The configuration is built using **Nix Flakes** and structured into reusable mod
     sudo nixos-rebuild boot --flake .#challenger
     ```
 
+## Updating the Pangolin tunnel
+
+From this repository, run:
+
+```bash
+nix flake update nixpkgs-unstable
+nix run .#update-pangolin
+```
+
+The updater checks GitHub for the latest stable Pangolin CLI release, updates
+the pinned version and source/dependency hashes in `pkgs/pangolin-cli.nix`, and
+builds it. Embedded Newt and Olm versions come from that release's `go.mod`.
+The tunnel uses unstable's package whenever its version is equal to or newer
+than the upstream pin; otherwise it builds the pinned upstream release using
+unstable's tools. This also applies to future releases such as `0.22.0`.
+
+Review and commit the updated package and `flake.lock`, then rebuild your hosts
+as usual. A rebuild alone uses the recorded pins; run the updater to discover
+new releases without waiting for Nixpkgs.
+
 ## 🔐 Key Features
 
 * **Security Hardened**: Kernel hardening, AppArmor, Auditd, Fail2Ban, and restricted SSH.

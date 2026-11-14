@@ -6,6 +6,7 @@
     ../../modules/core
     ../../modules/services/docker.nix
     ../../modules/services/nvidia-compute.nix
+    ../../modules/services/tunnel.nix
   ];
 
   networking.hostName = "challenger";
@@ -31,6 +32,15 @@
 
   services.fstrim.enable = true;
   environment.systemPackages = with pkgs; [ ethtool iperf3 pciutils ];
+
+  services.tunnel = {
+    enable = true;
+    secrets = {
+      id = "tunnel-challenger/id";
+      secret = "tunnel-challenger/secret";
+      endpoint = "tunnel-challenger/endpoint";
+    };
+  };
 
   system.stateVersion = "25.11";
 

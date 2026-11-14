@@ -1,9 +1,10 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 with lib;
 
 let
   cfg = config.services.tunnel;
+  pangolin = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.pangolin-cli;
 in
 {
   options.services.tunnel = {
@@ -34,20 +35,23 @@ in
     sops.secrets.${cfg.secrets.endpoint} = {};
 
     systemd.services.launch = {
-      description = "Launch Tunnel Service";
+      description = "Pangolin Site Tunnel";
       wantedBy = [ "multi-user.target" ];
-      after = [ "network.target" ];
+      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ];
       serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
+        Type = "simple";
+        Restart = "always";
+        RestartSec = 5;
         ExecStart = "${pkgs.writeShellScript "launch-script" ''
-          #!/bin/sh
+          set -eu
+
           # Read secrets from sops files
           ID=$(cat ${config.sops.secrets.${cfg.secrets.id}.path})
           SECRET=$(cat ${config.sops.secrets.${cfg.secrets.secret}.path})
           ENDPOINT=$(cat ${config.sops.secrets.${cfg.secrets.endpoint}.path})
-          
-          /root/newt --id "$ID" --secret "$SECRET" --endpoint "$ENDPOINT"
+
+          exec ${lib.getExe pangolin} up site --id "$ID" --secret "$SECRET" --endpoint "$ENDPOINT"
         ''}";
       };
     };
