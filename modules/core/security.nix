@@ -19,7 +19,11 @@
   # Auditd
   security.audit.enable = true;
   security.auditd.enable = true;
-
+  security.auditd.settings = {
+    max_log_file = 100;             # MiB per file
+    num_logs = 10;                  # Keep 10 files (~1 GB total)
+    max_log_file_action = "ROTATE";
+  };
   # Sudo Hardening
   security.sudo.execWheelOnly = true;
 
